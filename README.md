@@ -103,5 +103,11 @@ windowed render resolution.
 
 MIT. See [LICENSE](LICENSE).
 
+## Development disclosure
+
+The initial implementation, installer, and documentation were created with
+generative-AI assistance and manually tested against the game build identified
+above. Reports from additional hardware and display configurations are welcome.
+
 This project is not affiliated with Supertrick Games, GungHo Online
 Entertainment, or Valve.
