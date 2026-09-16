@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  release-package:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and package
+        shell: powershell
+        run: .\Build-Release.ps1
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: LET-IT-DIE-Native-Borderless-beta
+          path: |
+            dist/*.zip
+            dist/*.sha256
