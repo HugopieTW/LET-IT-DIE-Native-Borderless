@@ -481,6 +481,20 @@ IDirect3D9* WINAPI Direct3DCreate9(UINT sdk_version)
     return new Direct3D9Proxy(real);
 }
 
+HRESULT WINAPI Direct3DCreate9Ex(UINT sdk_version, IDirect3D9Ex** d3d9ex)
+{
+    using Function = HRESULT (WINAPI*)(UINT, IDirect3D9Ex**);
+    const auto real_create = RealProc<Function>("Direct3DCreate9Ex");
+    if (!real_create) {
+        return HRESULT_FROM_WIN32(ERROR_PROC_NOT_FOUND);
+    }
+
+    // Forward the 9Ex interface unchanged until its device path is handled.
+    const HRESULT result = real_create(sdk_version, d3d9ex);
+    Log("Direct3DCreate9Ex forwarded (HRESULT 0x%08lX).", static_cast<unsigned long>(result));
+    return result;
+}
+
 int WINAPI D3DPERF_BeginEvent(D3DCOLOR color, LPCWSTR name)
 {
     using Function = int (WINAPI*)(D3DCOLOR, LPCWSTR);

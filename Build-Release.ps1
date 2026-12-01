@@ -40,7 +40,7 @@ $msvcVersion = Get-ChildItem -LiteralPath $msvcRoot -Directory | Sort-Object Nam
 $dumpbin = Join-Path $msvcVersion.FullName 'bin\Hostx64\x64\dumpbin.exe'
 if (-not (Test-Path -LiteralPath $dumpbin -PathType Leaf)) { throw 'dumpbin.exe was not found.' }
 $exports = (& $dumpbin /nologo /exports $dll) -join "`n"
-foreach ($required in @('Direct3DCreate9', 'D3DPERF_BeginEvent', 'D3DPERF_EndEvent', 'D3DPERF_SetOptions')) {
+foreach ($required in @('Direct3DCreate9', 'Direct3DCreate9Ex', 'D3DPERF_BeginEvent', 'D3DPERF_EndEvent', 'D3DPERF_SetOptions')) {
     if ($exports -notmatch ('\b' + [Text.RegularExpressions.Regex]::Escape($required) + '\b')) {
         throw "Required export $required is missing."
     }
